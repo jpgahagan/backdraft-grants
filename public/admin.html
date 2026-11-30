@@ -34,6 +34,9 @@ input[type=text],input[type=password],input[type=email],select,textarea{width:10
 .err{color:var(--accent);font-size:13px;margin-top:8px;min-height:18px}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.stat.click{cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.stat.click:hover{border-color:#b9b0a4}
+.stat.click.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .stat .k{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .stat .v{font:800 28px/1.15 "Archivo",sans-serif;margin:6px 0 2px}
 .stat .s{font-size:13px;color:var(--muted)}
@@ -100,8 +103,8 @@ tr:last-child td{border-bottom:0}
   <div id="app" class="hide">
     <div class="stats">
       <div class="stat"><div class="k">Real reservations</div><div class="v" id="s_res">0</div><div class="s">Goal: 25 (excludes tests)</div></div>
-      <div class="stat"><div class="k">Pipeline departments</div><div class="v" id="s_pipe">0</div><div class="s" id="s_pipe_sub">0 emailed · 0 called</div></div>
-      <div class="stat"><div class="k">Interested / Reserved</div><div class="v" id="s_warm">0</div><div class="s" id="s_opt">0 opted out</div></div>
+      <div class="stat click" id="card_all" role="button" tabindex="0" title="Show all departments"><div class="k">Pipeline departments</div><div class="v" id="s_pipe">0</div><div class="s" id="s_pipe_sub">0 emailed · 0 called</div></div>
+      <div class="stat click" id="card_warm" role="button" tabindex="0" title="Filter to Interested / Reserved"><div class="k">Interested / Reserved</div><div class="v" id="s_warm">0</div><div class="s" id="s_opt">0 opted out</div></div>
       <div class="stat"><div class="k">Site visits (non-QA)</div><div class="v" id="s_views">0</div><div class="s" id="s_clicks">0 reserve clicks</div></div>
     </div>
 
@@ -238,13 +241,21 @@ tr:last-child td{border-bottom:0}
     });
   }
 
+  function isWarm(x){ return x && (x.outcome==='Spoke - interested'||x.outcome==='Spoke - send info'||x.outcome==='Reserved'); }
+
   function populateFilters(){
     var stSel = $('fst'), curSt = stSel.value;
     var states = Array.from(new Set(state.items.map(function(x){return x.state}).filter(Boolean))).sort();
     stSel.innerHTML = '<option value="">All states ('+states.length+')</option>' + states.map(function(s){return '<option value="'+esc(s)+'">'+esc(s)+'</option>'}).join('');
     stSel.value = curSt;
     var outSel = $('fout'), curOut = outSel.value;
-    outSel.innerHTML = '<option value="">All outcomes</option>' + OUTCOMES.map(function(o){return '<option value="'+esc(o)+'">'+esc(o)+'</option>'}).join('');
+    var warmN = state.items.filter(isWarm).length;
+    outSel.innerHTML = '<option value="">All outcomes</option>' +
+      '<option value="__warm__">Interested / Reserved ('+warmN+')</option>' +
+      OUTCOMES.map(function(o){
+        var n = state.items.filter(function(x){return x.outcome===o}).length;
+        return '<option value="'+esc(o)+'">'+esc(o)+(n?' ('+n+')':'')+'</option>';
+      }).join('');
     outSel.value = curOut;
   }
 
@@ -252,7 +263,7 @@ tr:last-child td{border-bottom:0}
     var items = state.items;
     var emailed = items.filter(function(x){return x.emailed}).length;
     var called = items.filter(function(x){return x.called}).length;
-    var warm = items.filter(function(x){return x.outcome==='Spoke - interested'||x.outcome==='Spoke - send info'||x.outcome==='Reserved'}).length;
+    var warm = items.filter(isWarm).length;
     var opt = items.filter(function(x){return x.outcome==='Opted out'}).length;
     $('s_pipe').textContent = items.length;
     $('s_pipe_sub').textContent = emailed + ' emailed · ' + called + ' called';
@@ -277,9 +288,12 @@ tr:last-child td{border-bottom:0}
     var q = ($('q').value || '').trim().toLowerCase();
     var fst = $('fst').value;
     var fout = $('fout').value;
+    $('card_warm').classList.toggle('active', fout === '__warm__');
+    $('card_all').classList.toggle('active', !q && !fst && !fout);
     var list = state.items.filter(function(x){
       if(fst && x.state !== fst) return false;
-      if(fout && x.outcome !== fout) return false;
+      if(fout === '__warm__'){ if(!isWarm(x)) return false; }
+      else if(fout && x.outcome !== fout) return false;
       if(q){
         var hay = (x.dept+' '+x.town+' '+x.state+' '+x.email+' '+x.phone+' '+x.notes).toLowerCase();
         if(hay.indexOf(q) === -1) return false;
@@ -332,7 +346,9 @@ tr:last-child td{border-bottom:0}
     return api('/api/pipeline/'+id, {method:'PATCH', body:JSON.stringify(patch)}).then(function(res){
       var idx = state.items.findIndex(function(x){return x.id===id});
       if(idx >= 0 && res.item) state.items[idx] = res.item;
+      populateFilters();
       renderSummary();
+      renderTable();
       flash('Saved.');
     }).catch(function(e){ alert('Could not save: '+e.message); });
   }
@@ -361,6 +377,18 @@ tr:last-child td{border-bottom:0}
   });
 
   ['q','fst','fout'].forEach(function(id){ $(id).addEventListener('input', renderTable); $(id).addEventListener('change', renderTable); });
+  function toggleWarmFilter(){
+    $('fout').value = ($('fout').value === '__warm__') ? '' : '__warm__';
+    renderTable();
+  }
+  function clearAllFilters(){
+    $('q').value = ''; $('fst').value = ''; $('fout').value = '';
+    renderTable();
+  }
+  $('card_warm').addEventListener('click', toggleWarmFilter);
+  $('card_warm').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleWarmFilter(); } });
+  $('card_all').addEventListener('click', clearAllFilters);
+  $('card_all').addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); clearAllFilters(); } });
   $('refbtn').addEventListener('click', function(){ loadAll().then(function(){ flash('Refreshed.'); }); });
   $('toggleadd').addEventListener('click', function(){
     $('addform').classList.toggle('hide');
