@@ -56,7 +56,7 @@ Only Joseph's Perplexity task can deploy, because the hosting belongs to his Per
 The Perplexity daily cycle also edits main every day; it re-verifies state deadlines and commits the results. Always pull before you start, and keep pull requests small to avoid conflicts.
 
 ## Open items
-- 25 personalized outreach drafts are waiting, unsent. Joseph sends them himself from hello@backdraftgrants.com.
+- Outreach expanded to 100 pipeline contacts on Nov 30, 2026; 99 fire departments (all with email) were sent personalized outreach from hello@backdraftgrants.com and marked Emailed in Team Admin (1 phone-only: Madawaska FD, ME).
 - The $795 tier needs a FEMA GO Grant Writer login. Joseph creates it; see STOP_CHECKLIST.md.
 - Payout setup, such as a Stripe Payment Link, is Joseph's job. Nobody else handles bank details.
 - The Gmail send-as display name reads "BackDraft Grants". The brand is "Backdraft Grants".
