@@ -148,6 +148,12 @@ for idx, st in enumerate(states):
     }
 
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 {CF_REDIRECT}<title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc, quote=True)}"><link rel="canonical" href="{url}">
 {og_tags(title, desc, url, 'article', st_keywords)}
 <script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
@@ -207,6 +213,12 @@ def build_guide(slug, title, desc, h1_text, body_html, faqs, keywords=''):
         ],
     }
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 {CF_REDIRECT}<title>{html.escape(title)} | Backdraft Grants</title><meta name="description" content="{html.escape(desc, quote=True)}"><link rel="canonical" href="{url}">
 {og_tags(title + ' | Backdraft Grants', desc, url, 'article', keywords)}
 <script type="application/ld+json">{json.dumps(ld, separators=(',', ':'))}</script>
@@ -429,6 +441,12 @@ for name in ('privacy', 'terms'):
     body = re.sub(r'<!-- (TITLE|DESC): .*? -->\n', '', src)
     url = f"{SITE}/{name}.html"
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 {CF_REDIRECT}<title>{html.escape(title)} | Backdraft Grants</title><meta name="description" content="{html.escape(desc, quote=True)}"><link rel="canonical" href="{url}">
 {og_tags(title + ' | Backdraft Grants', desc, url, 'website')}
 {fonts}

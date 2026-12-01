@@ -1,0 +1,11 @@
+{
+  "name": "Backdraft Grants",
+  "short_name": "Backdraft Grants",
+  "icons": [
+    { "src": "/favicon-192x192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/favicon-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#a3271c",
+  "background_color": "#f6f4f1",
+  "display": "standalone"
+}
