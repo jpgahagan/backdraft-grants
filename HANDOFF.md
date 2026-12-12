@@ -14,7 +14,7 @@ Backdraft Grants (https://backdraftgrants.com) helps volunteer and combination f
 
 ## Goal and status
 - Goal: 25 or more real people who reserve a plan. Payment collection starts only after that, and Joseph sets up payouts himself.
-- Real reservations so far: 0. Most recorded traffic is the owner testing.
+- Real reservations so far: 1 (Lars Houston Hazes, lars_hazes5@goldenmarine.net, afg249 PPE / turnout gear, Dec 11, 2026). Intake email sent Dec 12 from hello@backdraftgrants.com; waiting on department details.
 - The main bottleneck is that no outreach has been sent yet.
 
 ## Rules (non-negotiable)
