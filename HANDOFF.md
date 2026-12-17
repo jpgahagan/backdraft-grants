@@ -14,7 +14,7 @@ Backdraft Grants (https://backdraftgrants.com) helps volunteer and combination f
 
 ## Goal and status
 - Goal: 25 or more real people who reserve a plan. Payment collection starts only after that, and Joseph sets up payouts himself.
-- Real reservations so far: 1 (Lars Houston Hazes, lars_hazes5@goldenmarine.net, afg249 PPE / turnout gear, Dec 11, 2026). UNREACHABLE: the Dec 12 intake email permanently bounced Dec 15 (goldenmarine.net mail server refuses connections). Not counted toward the 25 unless he contacts us.
+- Real reservations so far: 1 (Lars Houston Hazes, lars_hazes5@goldenmarine.net, afg249 PPE / turnout gear, Dec 11, 2026). UNREACHABLE: the Dec 12 intake email bounced permanently Dec 15 and the Dec 13 resend bounced permanently Dec 16 (goldenmarine.net mail server refuses connections). Not counted toward the 25 unless he contacts us. A junk a@b.com entry (Dec 16, injection-style test payloads) was a harmless probe; admin.html now filters such entries via isJunkRes().
 - The main bottleneck is that no outreach has been sent yet.
 
 ## Rules (non-negotiable)

@@ -179,12 +179,19 @@ tr:last-child td{border-bottom:0}
   var TEST_EMAILS = {'zzqa@example.com':1,'joe.gahagan@gmail.com':1,'qa-legal@example.com':1,'hello@backdraftgrants.com':1,'joseph@solcompas.com':1,'hello@wagl.com':1,'hayes@gahaganllc.com':1,'hayes@loringenergy.com':1};
   function isInternalRes(r){
     var e = (r.email||'').toLowerCase(), s = (r.src||'').toLowerCase();
-    return s==='qa'||s==='t'||s==='internal'||s==='self'||s==='admin'||!!TEST_EMAILS[e]||e.endsWith('@gahaganllc.com')||e.endsWith('@backdraftgrants.com')||e.endsWith('@example.com');
+    return s==='qa'||s==='t'||s==='internal'||s==='self'||s==='admin'||!!TEST_EMAILS[e]||e.endsWith('@gahaganllc.com')||e.endsWith('@backdraftgrants.com')||e.endsWith('@example.com')||isJunkRes(r);
+  }
+  // Placeholder addresses and security-probe payloads are not real buyers.
+  function isJunkRes(r){
+    var e = (r.email||'').toLowerCase(), d = e.split('@')[1]||'';
+    if(/^(a|b|x|test|asdf|foo)\.(com|net|org)$/.test(d) || /^(test|example|invalid|localhost)$/.test(d.split('.').pop())) return true;
+    var blob = [r.org, r.note, r.email, r.state].join(' ');
+    return /\{\{|\$\(|`|<script|\bunion\s+select\b|\.\.\/|;\s*(id|ls|cat)\b/i.test(blob);
   }
   var OUTCOMES = ['Not started','Emailed','Left voicemail','Spoke - interested','Spoke - send info','Reserved','Not interested','Opted out'];
   var STATE_DEADLINES = {
     IL:['2026-11-30','Nov 30'], MN:['2026-12-01','Dec 1'],
-    WA:['2026-12-13','Dec 13'], TN:['2026-12-15','Dec 15'], AK:['2026-12-17','Dec 17'],
+    WA:['2026-12-13','Dec 13'], TN:['2026-12-30','Dec 30'], AK:['2026-12-17','Dec 17'],
     ME:['2026-12-18','Dec 18'], NY:['2026-12-30','Dec 30'], TX:['2026-12-31','Dec 31'],
     UT:['2027-01-06','Jan 6'], PA:['2027-01-07','Jan 7'], OH:['2027-01-09','Jan 9'],
     NH:['2027-02-01','Feb 1'], SD:['2027-02-15','Feb 15'], NC:['2027-03-01','Mar 1'],
